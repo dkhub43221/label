@@ -9,64 +9,61 @@ ScreenGui.Name = "PerformanceUI"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = Player:WaitForChild("PlayerGui")
 
--- Main Frame
 local Frame = Instance.new("Frame")
 Frame.Name = "Main"
-Frame.Size = UDim2.new(0, 280, 0, 38)
+Frame.Size = UDim2.new(0, 210, 0, 24)
 Frame.Position = UDim2.new(0.03, 0, 0.08, 0)
 Frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 Frame.BorderSizePixel = 0
 Frame.Parent = ScreenGui
 
 local Corner = Instance.new("UICorner")
-Corner.CornerRadius = UDim.new(0, 8)
+Corner.CornerRadius = UDim.new(0, 4)
 Corner.Parent = Frame
 
 local Stroke = Instance.new("UIStroke")
 Stroke.Color = Color3.fromRGB(0, 255, 0)
-Stroke.Thickness = 2
+Stroke.Thickness = 1
 Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 Stroke.Parent = Frame
 
--- Stats Text
 local StatsText = Instance.new("TextLabel")
 StatsText.Name = "StatsText"
-StatsText.Size = UDim2.new(1, -20, 1, 0)
-StatsText.Position = UDim2.new(0, 10, 0, 0)
+StatsText.Size = UDim2.new(1, -8, 1, 0)
+StatsText.Position = UDim2.new(0, 4, 0, 0)
 StatsText.BackgroundTransparency = 1
 StatsText.Font = Enum.Font.GothamMedium
 StatsText.TextColor3 = Color3.fromRGB(255, 255, 255)
-StatsText.TextSize = 16
+StatsText.TextSize = 11
 StatsText.TextXAlignment = Enum.TextXAlignment.Left
 StatsText.TextYAlignment = Enum.TextYAlignment.Center
-StatsText.Text = "📈 FPS: 0 | 📶 Ping: 0 ms"
+StatsText.Text = "FPS:0 | Ping:0ms"
 StatsText.Parent = Frame
 
--- FPS Counter
 local FPS = 0
 local Frames = 0
 local LastUpdate = tick()
 
 RunService.RenderStepped:Connect(function()
-    Frames += 1
+	Frames += 1
 
-    if tick() - LastUpdate >= 1 then
-        FPS = Frames
-        Frames = 0
-        LastUpdate = tick()
+	if tick() - LastUpdate >= 1 then
+		FPS = Frames
+		Frames = 0
+		LastUpdate = tick()
 
-        local Ping = 0
+		local Ping = 0
 
-        pcall(function()
-            Ping = math.floor(
-                Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
-            )
-        end)
+		pcall(function()
+			Ping = math.floor(
+				Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+			)
+		end)
 
-        StatsText.Text = string.format(
-            "📈 FPS:%d  |  📶 Ping:%d ms",
-            FPS,
-            Ping
-        )
-    end
+		StatsText.Text = string.format(
+			"FPS:%d | Ping:%dms",
+			FPS,
+			Ping
+		)
+	end
 end)
